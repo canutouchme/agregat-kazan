@@ -1023,7 +1023,42 @@ a {
 }
 
 .contacts {
-  padding: 20px 0 28px;
+  padding-bottom: 48px;
+}
+
+.contact-phone {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
+}
+
+.contact-phone a {
+  color: var(--text);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.048em;
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.contact-phone a:hover {
+  color: #fff;
+}
+
+.contact-line {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.contact-line a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-line a:hover {
+  color: #fff;
 }
 
 .cta-band {
