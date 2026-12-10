@@ -1027,10 +1027,7 @@ a {
 }
 
 .cta-band {
-  display: grid;
-  grid-template-columns: 0.86fr 1.14fr;
-  gap: 36px;
-  align-items: start;
+  display: block;
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
   padding: clamp(28px, 5vw, 60px);
@@ -1387,7 +1384,7 @@ a {
     bottom: 12px;
     left: 12px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
   }
 

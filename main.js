@@ -52,7 +52,6 @@ const SYMPTOMS = {
 const navWrap = document.querySelector(".nav-wrap");
 const toggle = document.querySelector(".nav-toggle");
 const menu = document.querySelector(".nav-menu");
-const form = document.querySelector("#request");
 const year = document.querySelector("#year");
 
 if (year) year.textContent = String(new Date().getFullYear());
@@ -99,8 +98,6 @@ function renderSymptom(id) {
   symText.textContent = item.text;
   symNote.textContent = item.note;
   symTime.textContent = item.time;
-  symCta.dataset.unit = item.unit;
-  symCta.dataset.note = item.formNote;
 }
 
 chips.forEach((chip) => {
@@ -114,57 +111,6 @@ chips.forEach((chip) => {
 });
 
 renderSymptom("whistle");
-
-function openForm(unit, note) {
-  const unitField = document.querySelector("#unit");
-  const noteField = document.querySelector("#note");
-  if (unit) unitField.value = unit;
-  if (note) noteField.value = note;
-  setMenu(false);
-  document.querySelector("#contacts").scrollIntoView({ behavior: "smooth", block: "start" });
-  window.setTimeout(() => {
-    if (window.matchMedia("(min-width: 861px)").matches) {
-      document.querySelector("#name").focus();
-    }
-  }, 450);
-}
-
-document.addEventListener("click", (event) => {
-  const trigger = event.target.closest("[data-unit]");
-  if (!trigger || trigger.closest(".symptom-panel") && trigger !== symCta) return;
-  if (!trigger.dataset.unit) return;
-  if (trigger.matches("a, button")) event.preventDefault();
-  openForm(trigger.dataset.unit, trigger.dataset.note || "");
-});
-
-function setInvalid(field, invalid) {
-  const wrap = field.closest(".field");
-  wrap.classList.toggle("is-invalid", invalid);
-  const error = wrap.querySelector(".field-error");
-  if (error) error.hidden = !invalid;
-  field.setAttribute("aria-invalid", String(invalid));
-}
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const name = form.querySelector("#name");
-  const phone = form.querySelector("#phone");
-  const digits = phone.value.replace(/\D/g, "");
-  const nameOk = name.value.trim().length > 1;
-  const phoneOk = digits.length >= 10;
-  setInvalid(name, !nameOk);
-  setInvalid(phone, !phoneOk);
-  if (!nameOk || !phoneOk) return;
-
-  const unitLabel = form.querySelector("#unit").selectedOptions[0].textContent;
-  const car = form.querySelector("#car").value.trim();
-  const note = form.querySelector("#note").value.trim();
-  form.hidden = true;
-  const success = document.querySelector("#form-success");
-  success.hidden = false;
-  const summary = success.querySelector("#success-summary");
-  summary.textContent = [unitLabel, car, note].filter(Boolean).join(" · ");
-});
 
 const revealNodes = document.querySelectorAll(".reveal");
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {

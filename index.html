@@ -81,7 +81,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body id="top">
   <!-- Черновик: цены заменить на свои перед публикацией. -->
@@ -98,7 +98,6 @@
       </nav>
       <div class="nav-end">
         <a class="nav-phone" href="tel:+78432533322">+7 (843) 253-33-22</a>
-        <a class="btn btn-red nav-cta" href="#contacts">Заявка</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Открыть меню">
           <span></span><span></span>
         </button>
@@ -115,7 +114,6 @@
     </nav>
     <div class="menu-foot">
       <a class="menu-phone" href="tel:+78432533322">+7 (843) 253-33-22</a>
-      <a class="btn btn-red" href="#contacts">Оставить заявку</a>
     </div>
   </div>
 
@@ -131,7 +129,7 @@
           <li>Спецтехника</li>
         </ul>
         <div class="hero-actions">
-          <a class="btn btn-red" href="#contacts">Оставить заявку</a>
+          <a class="btn btn-red" href="tel:+78432533322">Позвонить</a>
           <a class="btn btn-ghost" href="#services">Что ремонтируем</a>
         </div>
         <p class="hero-note">Смету называем после дефектовки и до заказа деталей.</p>
@@ -166,7 +164,7 @@
           <h3>Турбокомпрессоры</h3>
           <p>Картридж, геометрия, актуатор, клапан, улитки, если их повело. После сборки балансируем и гоняем на стенде.</p>
           <div class="service-foot">
-            <a class="text-link" href="#contacts" data-unit="turbine" data-note="Хочу рассчитать ремонт турбины.">Рассчитать турбину</a>
+            <a class="text-link" href="tel:+78432533322">Позвонить</a>
           </div>
         </article>
         <article class="service-card reveal">
@@ -174,7 +172,7 @@
           <h3>Рулевые рейки</h3>
           <p>Гидравлические, электрогидравлические и электрические. Люфт, течь, тугой руль, ошибка датчика момента. Если стучат наконечники, рейку не вскрываем.</p>
           <div class="service-foot">
-            <a class="text-link" href="#contacts" data-unit="rack" data-note="Хочу рассчитать ремонт рулевой рейки.">Рассчитать рейку</a>
+            <a class="text-link" href="tel:+78432533322">Позвонить</a>
           </div>
         </article>
       </div>
@@ -222,7 +220,7 @@
           <div class="panel-meta">
             <div><span>Срок</span><strong id="sym-time"></strong></div>
           </div>
-          <button class="btn btn-red" id="sym-cta" type="button">Рассчитать этот случай</button>
+          <a class="btn btn-red" id="sym-cta" href="tel:+78432533322">Позвонить</a>
         </article>
       </div>
     </section>
@@ -322,60 +320,10 @@
 
     <section class="contacts" id="contacts">
       <div class="cta-band">
-        <div>
-          <p class="eyebrow">Заявка</p>
-          <h2>Опишите симптом, скажем срок и что смотреть</h2>
-          <p class="cta-copy">Перезвоним в рабочее время. Снятый агрегат можно привезти без машины, так обычно быстрее.</p>
-          <a class="cta-phone" href="tel:+78432533322">+7 (843) 253-33-22</a>
-          <p class="cta-hours">пн–сб, 9:00–20:00</p>
-          <p class="cta-hours"><a href="https://yandex.ru/maps/?text=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%AF%D0%BC%D0%B0%D1%88%D0%B5%D0%B2%D0%B0%2C%20122">г. Казань, Проспект Ямашева, 122</a></p>
-        </div>
-
-        <div class="cta-form">
-        <form class="form-card" id="request">
-          <h3>Коротко о машине</h3>
-          <div class="form-grid">
-            <label class="field">
-              <span>Имя</span>
-              <input id="name" name="name" autocomplete="name" required>
-              <p class="field-error" hidden>Как к вам обращаться</p>
-            </label>
-            <label class="field">
-              <span>Телефон</span>
-              <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required>
-              <p class="field-error" hidden>Нужен номер, чтобы перезвонить</p>
-            </label>
-            <label class="field field-wide">
-              <span>Что смотрим</span>
-              <select id="unit" name="unit">
-                <option value="unknown">Пока не знаю</option>
-                <option value="turbine">Турбина</option>
-                <option value="rack">Рулевая рейка</option>
-                <option value="both">И турбина, и рейка</option>
-              </select>
-            </label>
-            <label class="field field-wide">
-              <span>Машина</span>
-              <input id="car" name="car" placeholder="Например, Camry XV70, 2018, дизель">
-            </label>
-            <label class="field field-wide">
-              <span>Симптом</span>
-              <textarea id="note" name="note" placeholder="Свист с 2 тысяч оборотов, масло в патрубке, стук на гребенке…"></textarea>
-            </label>
-            <div class="field field-wide">
-              <button class="btn btn-red" type="submit">Отправить заявку</button>
-              <p class="form-legal">Нажимая кнопку, вы соглашаетесь на один звонок по этой заявке. Номер не уходит в рассылку.</p>
-            </div>
-          </div>
-        </form>
-
-        <div class="form-success" id="form-success" hidden>
-          <h3>Заявка собрана</h3>
-          <p class="success-summary" id="success-summary"></p>
-          <p>Приём заявок с сайта к мастерской ещё не подключён. Позвоните, иначе заявка потеряется.</p>
-          <a class="btn btn-red" href="tel:+78432533322">Позвонить</a>
-        </div>
-        </div>
+        <p class="eyebrow">Контакты</p>
+        <a class="cta-phone" href="tel:+78432533322">+7 (843) 253-33-22</a>
+        <p class="cta-hours">пн–сб, 9:00–20:00</p>
+        <p class="cta-hours"><a href="https://yandex.ru/maps/?text=%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%AF%D0%BC%D0%B0%D1%88%D0%B5%D0%B2%D0%B0%2C%20122">г. Казань, Проспект Ямашева, 122</a></p>
       </div>
     </section>
   </main>
@@ -399,7 +347,7 @@
         <h3>Мастерская</h3>
         <ul>
           <li><a href="#faq">Вопросы</a></li>
-          <li><a href="#contacts">Заявка</a></li>
+          <li><a href="#contacts">Контакты</a></li>
         </ul>
       </div>
     </div>
@@ -409,10 +357,9 @@
   </footer>
 
   <div class="mobile-bar">
-    <a class="btn btn-ghost" href="tel:+78432533322">Позвонить</a>
-    <a class="btn btn-red" href="#contacts">Заявка</a>
+    <a class="btn btn-red" href="tel:+78432533322">Позвонить</a>
   </div>
 
-  <script src="main.js?v=4"></script>
+  <script src="main.js?v=5"></script>
 </body>
 </html>
